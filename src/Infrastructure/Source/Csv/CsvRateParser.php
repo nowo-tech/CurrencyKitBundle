@@ -52,15 +52,16 @@ final readonly class CsvRateParser
      */
     private function read(SplFileObject $file, int $maxDays): Generator
     {
-        $file->setFlags(SplFileObject::READ_CSV | SplFileObject::SKIP_EMPTY | SplFileObject::READ_AHEAD | SplFileObject::DROP_NEW_LINE);
-        $file->setCsvControl(',', '"', '');
+        // Plain lines parsed by str_getcsv(): SplFileObject::READ_CSV / setCsvControl() are deprecated since PHP 8.6.
+        $file->setFlags(SplFileObject::SKIP_EMPTY | SplFileObject::READ_AHEAD | SplFileObject::DROP_NEW_LINE);
         $header = true;
         $date   = null;
         $rates  = [];
         $seen   = [];
         $days   = 0;
-        /** @var list<string|null> $row READ_CSV with SKIP_EMPTY: every row is a list of cells */
-        foreach ($file as $row) {
+        foreach ($file as $line) {
+            /** @var list<string|null> $row a non-empty line is a list of cells */
+            $row = str_getcsv(is_string($line) ? $line : '', ',', '"', '');
             if ($header) {
                 if ($row !== ['date', 'currency', 'rate']) {
                     throw new RateSourceResponseException(RateSourceResponseException::REASON_MALFORMED);
