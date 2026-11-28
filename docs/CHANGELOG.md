@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- PHP 8.6: `EcbXmlParser::NAMESPACE` is now `EcbXmlParser::XML_NAMESPACE` (a class constant named `namespace` is deprecated on 8.6; internal Infrastructure class) and `CsvRateParser` reads through `fgetcsv()` with explicit separator, enclosure and escape arguments (`SplFileObject::READ_CSV` and `setCsvControl()` are deprecated on 8.6); quoted fields keep their newlines, same parsing results. `EcbXmlParser` is marked `@internal`.
+- PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and `.github/workflows/forward-compat.yml` runs PHP 8.6 / Symfony 8.1 and PHP 8.5 / Symfony 8.2 cells.
+
 ## [0.2.0] - 2026-11-25
 
 ### Documentation

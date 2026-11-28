@@ -31,11 +31,13 @@ use const LIBXML_NONET;
  * is refused, so XXE and entity expansion cannot happen. Nesting depth ≤ 8, ≤ 400 currencies a day, a day cap,
  * attribute values ≤ 32 bytes, and only `Cube` elements of the eurofxref namespace are read. Values stay the attribute
  * text (never a float). Errors carry a reason only, never the body. Days are yielded as they are read.
+ *
+ * @internal
  */
 final readonly class EcbXmlParser
 {
     /** The eurofxref vocabulary. */
-    public const NAMESPACE = 'http://www.ecb.int/vocabulary/2002-08-01/eurofxref';
+    public const XML_NAMESPACE = 'http://www.ecb.int/vocabulary/2002-08-01/eurofxref';
 
     /** Maximum element depth. */
     private const MAX_DEPTH = 8;
@@ -116,7 +118,7 @@ final readonly class EcbXmlParser
 
                     continue;
                 }
-                if ($reader->nodeType !== XMLReader::ELEMENT || $reader->localName !== 'Cube' || $reader->namespaceURI !== self::NAMESPACE) {
+                if ($reader->nodeType !== XMLReader::ELEMENT || $reader->localName !== 'Cube' || $reader->namespaceURI !== self::XML_NAMESPACE) {
                     continue;
                 }
                 $time = $this->attribute($reader, 'time');

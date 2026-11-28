@@ -10,10 +10,12 @@ use Nowo\CurrencyKitBundle\Domain\Exception\InvalidValueException;
 use Nowo\CurrencyKitBundle\Domain\Exception\RateSourceResponseException;
 use Nowo\CurrencyKitBundle\Domain\Rate\DayRates;
 use Nowo\CurrencyKitBundle\Domain\Rate\RateDate;
-use SplFileObject;
 
 use function count;
+use function fclose;
+use function fgetcsv;
 use function filesize;
+use function fopen;
 use function is_file;
 use function is_readable;
 use function is_string;
@@ -42,58 +44,67 @@ final readonly class CsvRateParser
             throw new RateSourceResponseException(RateSourceResponseException::REASON_TOO_LARGE, $size);
         }
 
-        return $this->read(new SplFileObject($path, 'r'), $maxDays);
+        $handle = fopen($path, 'r') ?: throw new RateSourceResponseException(RateSourceResponseException::REASON_UNREADABLE);
+
+        return $this->read($handle, $maxDays);
     }
 
     /**
      * Reads the days.
      *
+     * @param resource $handle
+     *
      * @return Generator<int, DayRates>
      */
-    private function read(SplFileObject $file, int $maxDays): Generator
+    private function read($handle, int $maxDays): Generator
     {
-        $file->setFlags(SplFileObject::READ_CSV | SplFileObject::SKIP_EMPTY | SplFileObject::READ_AHEAD | SplFileObject::DROP_NEW_LINE);
-        $file->setCsvControl(',', '"', '');
         $header = true;
         $date   = null;
         $rates  = [];
         $seen   = [];
         $days   = 0;
-        /** @var list<string|null> $row READ_CSV with SKIP_EMPTY: every row is a list of cells */
-        foreach ($file as $row) {
-            if ($header) {
-                if ($row !== ['date', 'currency', 'rate']) {
+        // fgetcsv() with explicit arguments (SplFileObject::READ_CSV is deprecated since PHP 8.6): quoted fields keep their newlines.
+        try {
+            while (($row = fgetcsv($handle, null, ',', '"', '')) !== false) {
+                if ($row === [null]) {
+                    continue;
+                }
+                if ($header) {
+                    if ($row !== ['date', 'currency', 'rate']) {
+                        throw new RateSourceResponseException(RateSourceResponseException::REASON_MALFORMED);
+                    }
+                    $header = false;
+
+                    continue;
+                }
+                [$day, $currency, $rate] = [$this->cell($row[0] ?? null), $this->cell($row[1] ?? null), $this->cell($row[2] ?? null)];
+                if (count($row) !== 3 || strlen($currency) > 32 || strlen($rate) > 32) {
                     throw new RateSourceResponseException(RateSourceResponseException::REASON_MALFORMED);
                 }
-                $header = false;
-
-                continue;
+                if (!$date instanceof RateDate || $date->value !== $day) {
+                    if ($date instanceof RateDate) {
+                        yield new DayRates($date, $rates);
+                    }
+                    $date = $this->date($day);
+                    if (isset($seen[$day]) || ++$days > $maxDays) {
+                        throw new RateSourceResponseException(isset($seen[$day]) ? RateSourceResponseException::REASON_DUPLICATE_DATE : RateSourceResponseException::REASON_LIMIT);
+                    }
+                    $seen[$day] = true;
+                    $rates      = [];
+                }
+                if (isset($rates[$currency]) || count($rates) >= BatchValidator::MAX_CURRENCIES) {
+                    throw new RateSourceResponseException(isset($rates[$currency]) ? RateSourceResponseException::REASON_MALFORMED : RateSourceResponseException::REASON_LIMIT);
+                }
+                $rates[$currency] = $rate;
             }
-            [$day, $currency, $rate] = [$this->cell($row[0] ?? null), $this->cell($row[1] ?? null), $this->cell($row[2] ?? null)];
-            if (count($row) !== 3 || strlen($currency) > 32 || strlen($rate) > 32) {
+            if (!$date instanceof RateDate) {
                 throw new RateSourceResponseException(RateSourceResponseException::REASON_MALFORMED);
             }
-            if (!$date instanceof RateDate || $date->value !== $day) {
-                if ($date instanceof RateDate) {
-                    yield new DayRates($date, $rates);
-                }
-                $date = $this->date($day);
-                if (isset($seen[$day]) || ++$days > $maxDays) {
-                    throw new RateSourceResponseException(isset($seen[$day]) ? RateSourceResponseException::REASON_DUPLICATE_DATE : RateSourceResponseException::REASON_LIMIT);
-                }
-                $seen[$day] = true;
-                $rates      = [];
-            }
-            if (isset($rates[$currency]) || count($rates) >= BatchValidator::MAX_CURRENCIES) {
-                throw new RateSourceResponseException(isset($rates[$currency]) ? RateSourceResponseException::REASON_MALFORMED : RateSourceResponseException::REASON_LIMIT);
-            }
-            $rates[$currency] = $rate;
-        }
-        if (!$date instanceof RateDate) {
-            throw new RateSourceResponseException(RateSourceResponseException::REASON_MALFORMED);
-        }
 
-        yield new DayRates($date, $rates);
+            yield new DayRates($date, $rates);
+        } finally {
+            fclose($handle);
+        }
     }
 
     /**

@@ -136,7 +136,7 @@ invoices shown in another currency.
 |---|---|
 | Name | `CurrencyKitBundle`, Composer `nowo-tech/currency-kit-bundle`, GitHub `nowo-tech/CurrencyKitBundle` (public, MIT) |
 | Namespace / class | `Nowo\CurrencyKitBundle` / `NowoCurrencyKitBundle`; config root `nowo_currency_kit`; Twig namespace `@NowoCurrencyKit`; translation domain `NowoCurrencyKitBundle` (7 locales: en, es, ca, eu, gl, fr, pt) |
-| PHP / Symfony | `>=8.2 <8.6`; `^7.4 \|\| ^8.0`; demos Symfony 7.4 + 8.1 on FrankenPHP worker |
+| PHP / Symfony | `>=8.2 <8.7`; `^7.4 \|\| ^8.0`; demos Symfony 7.4 + 8.1 on FrankenPHP worker |
 | Runtime deps | `brick/math` (latest minor at build time; QC-2), `doctrine/dbal ^3.8.2 \|\| ^4.0`, `doctrine/orm ^3.x` (mapping only), `doctrine/doctrine-bundle ^2.8 \|\| ^3.0`, `symfony/{framework-bundle,http-kernel,config,dependency-injection,event-dispatcher,clock,console,http-client,uid}`, `psr/clock`, `psr/log`, `psr/cache`, `nowo-tech/transaction-contract ^1.0`, `nowo-tech/transaction-doctrine ^1.7` (write units, `ConcurrencyConflictResponder`, `CommitLedger`, `ResetBetweenAttemptsInterface`), `nowo-tech/outbound-url-guard-bundle ^1.5`, `ext-xmlreader`, `ext-libxml`, `ext-json` |
 | Suggest | `ext-intl` (required when `twig.enabled`; locale formatting), `symfony/twig-bundle`, `symfony/scheduler` + `symfony/messenger` (scheduled sync), `symfony/lock` (sync run lock backend `lock_factory`), `symfony/security-bundle` (UI), `nowo-tech/ui-kit-bundle ^2.58` + `nowo-tech/form-kit-bundle ^2.23` (UI), `nowo-tech/audit-kit-bundle` (audit sink), `nowo-tech/http-log-bundle` (outbound call names), `moneyphp/money` / `brick/money` (bridges) |
 | Not used | No JS framework, no external FX API by default, no network on the conversion path |
