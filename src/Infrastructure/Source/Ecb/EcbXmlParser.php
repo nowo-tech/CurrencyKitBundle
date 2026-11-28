@@ -31,6 +31,8 @@ use const LIBXML_NONET;
  * is refused, so XXE and entity expansion cannot happen. Nesting depth ≤ 8, ≤ 400 currencies a day, a day cap,
  * attribute values ≤ 32 bytes, and only `Cube` elements of the eurofxref namespace are read. Values stay the attribute
  * text (never a float). Errors carry a reason only, never the body. Days are yielded as they are read.
+ *
+ * @internal
  */
 final readonly class EcbXmlParser
 {

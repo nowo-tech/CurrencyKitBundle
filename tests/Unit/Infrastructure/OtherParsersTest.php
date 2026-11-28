@@ -81,6 +81,8 @@ final class OtherParsersTest extends TestCase
         self::assertCount(2, $days);
         self::assertSame(['USD' => '1.0968', 'GBP' => '0.8329'], $days[0]->rates);
         self::assertSame('=1+1', iterator_to_array((new CsvRateParser())->parseFile($this->write("date,currency,rate\n2026-11-19,USD,=1+1\n"), 1000, 10), false)[0]->rates['USD'], 'never evaluated');
+        $quoted = iterator_to_array((new CsvRateParser())->parseFile($this->write("date,currency,rate\n2026-11-19,\"U\nD\",1\n"), 1000, 10), false);
+        self::assertSame(["U\nD" => '1'], $quoted[0]->rates, 'a quoted field keeps its newline');
         foreach ([
             "currency,date,rate\n"                                                       => RateSourceResponseException::REASON_MALFORMED,
             "date,currency,rate\n"                                                       => RateSourceResponseException::REASON_MALFORMED,
