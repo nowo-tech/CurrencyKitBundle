@@ -13,8 +13,8 @@ tests, docs and a green CI; 0.x tags per slice after their audit, **1.0.0** afte
 | **S2** UI | 0.2.0 | UiKit + FormKit admin pages, house access pattern, change-log CSV, demos on UiKit, e2e | Not started (no UI code on `main`) |
 | **Later** | 0.3.x+ | Per-tenant manual rates (QC-8), public read API `<prefix>/currency/v1/rates` (QC-12), more sources, non-EUR pivot | Not started |
 
-Status as of 2026-11-23 (latest tag v0.1.1). There is no open pull request for a slice; the only open pull request is
-#8 (`fix/req-gaps`, documentation for REQ-MSG-001).
+Status as of 2026-11-30 (latest tag v0.2.0, which shipped the Deptrac layer check and the retry docs, not the UI; S2
+is still not started). There is no open pull request for a slice.
 
 ## Road to 1.0.0
 
@@ -23,11 +23,22 @@ Status as of 2026-11-23 (latest tag v0.1.1). There is no open pull request for a
 
 - **Slices left:** S2 (the UI, an immediate permissions audit). The "Later" row is not needed for 1.0.0. Distance:
   small to medium (one medium slice).
-- **Open REQ gaps** (re-audit 2026-11-22, graded at v0.1.0): REQ-IDE-003 (the Cursor rule pack lacks
-  `20-twig-and-public-assets.mdc`; add a short rule or record an exemption), REQ-DOCS-018 (GitHub About website and
-  topics; a repository setting), REQ-MSG-001 (handler autoconfiguration released in 0.1.1; the retry and
-  failure-transport docs are still missing on `main`).
-- **Already in an open pull request:** #8 closes the documentation part of REQ-MSG-001.
+- **Open REQ gaps** (re-audit 2026-11-30, graded at v0.2.0 plus `main`): none blocking. REQ-IDE-003 (the twig rule
+  exists), REQ-DOCS-018 (About website and topics set) and REQ-MSG-001 (handler attribute, retry docs) are closed.
+  REQ-RUNTIME-004 stays ⚠️ until its wave starts; the plan is below.
+- **REQ-RUNTIME-004 plan (runtime settings through a provider port; wave not reached, nothing built yet):** one typed
+  `CurrencyKitSettingsProviderInterface` in `Application` (no framework types) serving the per-use values:
+  `conversion.max_lookback_days`, `max_staleness_days`, `on_stale`, `rounding_mode`, `sync.max_daily_change_percent`,
+  `sync.lock.ttl_seconds`, `backfill.*`, `outbound.timeout` / `max_duration` / `retries` / `max_bytes`,
+  `manual.max_deviation_percent`, `allow_past`, `cache.ttl`. The default adapter keeps today's behaviour (bundle
+  config; InstanceSettings only when installed and the host opts in); a host overrides it by aliasing the port. The
+  settings that build services or reach out stay env-only and are never read from the database: `doctrine.*`,
+  `sources.*.enabled`, the three ECB URLs and `frankfurter.base_uri` / `allow_private_network` (outbound endpoints, rule
+  8: only behind the fixed host list and the outbound guard), `outbound.enabled`, `scheduler.*`, `ui.*`. The bundle
+  clamps each value it gets (the documented ranges; a bad value falls back to the config default). Services ask the
+  port on each use (the rate memo and the cache keep their versioned invalidation). Needs a settings table in
+  `docs/CONFIGURATION.md` (key, type, default, secret, env-only) and a `settings()` list in code. Planned as one minor
+  when the wave reaches the bundle; the 0.2 runtime-setting registration (audit VR answer Q3) folds into it.
 - **REQ-SEC-004:** appendices VR and VR2 cover 0.1.0. No appendix covers v0.1.1 (a small change). S2 is an immediate
   audit (permissions), then the batch audit before 1.0.0.
 - **Owner decisions still open:** none recorded. Decided: runtime-setting registration is deferred to 0.2 (audit VR

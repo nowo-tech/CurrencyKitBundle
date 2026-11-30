@@ -158,7 +158,7 @@ refused in 0.1.
 
 ## Success criteria
 
-- **SC-001**: Every file under `src/` appears in [`code-inventory.md`](code-inventory.md): **159 / 159**.
+- **SC-001**: Every file under `src/` appears in [`code-inventory.md`](code-inventory.md): **160 / 160**.
 - **SC-002**: PHPUnit (Unit, Architecture, Integration with SQLite; MySQL 8.4, MariaDB 11.4 and PostgreSQL 16 in CI)
   passes and `src/` coverage is 100 %.
 - **SC-003**: PHPStan level max with the `phpstan-frankenphp` rulesets, Igor, PHP-CS-Fixer and Rector are green.

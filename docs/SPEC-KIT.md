@@ -206,7 +206,7 @@ find src config -type f | wc -l
 
 The **Total production sources** row in `code-inventory.md` must match this count.
 
-In **CurrencyKitBundle**, the baseline inventory covers **159/159** files under `src/` (PHP classes, the five Doctrine XML mappings and ten translation catalogues) — see [`specs/001-baseline/code-inventory.md`](../specs/001-baseline/code-inventory.md).
+In **CurrencyKitBundle**, the baseline inventory covers **160/160** files under `src/` (PHP classes, the five Doctrine XML mappings and ten translation catalogues) — see [`specs/001-baseline/code-inventory.md`](../specs/001-baseline/code-inventory.md).
 
 ---
 

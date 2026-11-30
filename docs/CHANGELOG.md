@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Documentation
+
+- Spec Kit baseline: `specs/001-baseline/code-inventory.md` maps all 160 files of `src/` (the 0.2.0
+  `Application/SchemaCheckerInterface.php` was missing); `spec.md` and `SPEC-KIT.md` state 160 (REQ-SPECKIT-001 / 003).
+- ROADMAP: status as of 2026-11-30 and the open-gaps list match the re-audit; it records the REQ-RUNTIME-004 plan (one
+  typed settings port, env-only list, per-use reads, no build yet).
+
 ### Changed
 
 - PHP 8.6: `EcbXmlParser::NAMESPACE` is now `EcbXmlParser::XML_NAMESPACE` (a class constant named `namespace` is deprecated on 8.6; internal Infrastructure class) and `CsvRateParser` reads through `fgetcsv()` with explicit separator, enclosure and escape arguments (`SplFileObject::READ_CSV` and `setCsvControl()` are deprecated on 8.6); quoted fields keep their newlines, same parsing results. `EcbXmlParser` is marked `@internal`.
