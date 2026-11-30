@@ -2,9 +2,9 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/currency-kit-bundle`  
-**Last audited**: 2026-11-20 (0.1.0)
+**Last audited**: 2026-11-30 (0.2.0 plus `main`: `SchemaCheckerInterface` added)
 
-Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **159**.
+Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **160**.
 
 | Source file | Spec section | Requirement IDs |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **
 | `src/Application/RateSynchronizerInterface.php` | Sync and maintenance | FR-SYNC-001, FR-SYNC-002 |
 | `src/Application/ReferenceRateReader.php` | Rates and reading | FR-RATE-001, FR-RATE-002 |
 | `src/Application/ReferenceRateReaderInterface.php` | Rates and reading | FR-RATE-001, FR-RATE-002 |
+| `src/Application/SchemaCheckerInterface.php` | Storage | FR-STORAGE-001, FR-STORAGE-002 |
 | `src/Application/TargetCalendar.php` | Conversion | FR-CONVERT-001, FR-CONVERT-002, FR-WORKER-001 |
 | `src/Bridge/Scheduler/ColdStartTrigger.php` | Sync and maintenance | FR-SYNC-001, FR-SYNC-002 |
 | `src/Bridge/Scheduler/CurrencyKitScheduleProvider.php` | Sync and maintenance | FR-SYNC-001, FR-SYNC-002 |
@@ -184,11 +185,11 @@ Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **
 | Money and currencies | 7 |
 | Rates and reading | 19 |
 | Sources and outbound | 11 |
-| Storage | 15 |
+| Storage | 16 |
 | Sync and maintenance | 21 |
 | Translations | 10 |
 | Twig | 1 |
 | Worker mode | 1 |
-| **Total** | **159** |
+| **Total** | **160** |
 
-Mapped files: **159 / 159** (100%). Excluded from the inventory: `tests/` and `docs/`.
+Mapped files: **160 / 160** (100%). Excluded from the inventory: `tests/` and `docs/`.
