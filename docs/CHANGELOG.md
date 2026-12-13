@@ -5,7 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Table of contents
+
+- [[Unreleased]](#unreleased)
+- [[0.3.0] - 2026-12-13](#030---2026-12-13)
+- [[0.2.0] - 2026-11-25](#020---2026-11-25)
+- [[0.1.1] - 2026-11-22](#011---2026-11-22)
+- [[0.1.0] - 2026-11-20](#010---2026-11-20)
+
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-13
 
 ### Documentation
 

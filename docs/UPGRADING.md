@@ -4,6 +4,10 @@
 
 - [0.1.0](#010)
 
+## 0.3.0
+
+- `EcbXmlParser::NAMESPACE` (`Nowo\CurrencyKitBundle\Infrastructure\Source\Ecb`) is renamed `XML_NAMESPACE` (PHP 8.6 deprecates a class constant named "namespace"); the class is now `@internal`. Code that read the constant must use the new name.
+
 ## 0.1.0
 
 First release. Nothing to upgrade from; create the bundle's tables.
